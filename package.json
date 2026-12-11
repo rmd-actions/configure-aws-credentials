@@ -17,10 +17,10 @@
     "organization": true
   },
   "devDependencies": {
-    "@aws-sdk/credential-provider-env": "^3.972.72",
+    "@aws-sdk/credential-provider-env": "^3.972.73",
     "@biomejs/biome": "2.5.15",
     "@smithy/property-provider": "^4.5.2",
-    "@types/node": "^26.6.4",
+    "@types/node": "^26.6.5",
     "@vitest/coverage-v8": "5.0.0",
     "aws-sdk-client-mock": "^4.1.0",
     "esbuild": "^0.28.2",
@@ -34,7 +34,7 @@
   },
   "dependencies": {
     "@actions/core": "^3.0.1",
-    "@aws-sdk/client-sts": "^3.1146.0",
+    "@aws-sdk/client-sts": "^3.1149.0",
     "@aws-sdk/credential-provider-node": "^3.972.83",
     "@smithy/node-http-handler": "^4.12.1",
     "proxy-agent": "^8.0.2"
