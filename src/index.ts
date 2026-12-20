@@ -61,7 +61,7 @@ export async function run() {
     const unsetCurrentCredentials = getBooleanInput('unset-current-credentials', { required: false });
     let disableRetry = getBooleanInput('disable-retry', { required: false });
     const specialCharacterWorkaround = getBooleanInput('special-characters-workaround', { required: false });
-    const useExistingCredentials = core.getInput('use-existing-credentials', { required: false });
+    const useExistingCredentials = getBooleanInput('use-existing-credentials', { required: false });
     let maxRetries = Number.parseInt(core.getInput('retry-max-attempts', { required: false })) || 12;
     const expectedAccountIds = core
       .getInput('allowed-account-ids', { required: false })
@@ -71,6 +71,10 @@ export async function run() {
     const noProxy = core.getInput('no-proxy', { required: false });
     const stsEndpoint = core.getInput('sts-endpoint', { required: false });
     const globalTimeout = Number.parseInt(core.getInput('action-timeout-s', { required: false })) || 0;
+    const awsClientTimeout = Number.parseInt(core.getInput('aws-client-timeout-ms', { required: false })) || 0;
+    if (core.getInput('aws-client-timeout-ms') !== '') {
+      core.info(`Running with AWS client timeout of ${awsClientTimeout} ms.`);
+    }
 
     let timeoutId: NodeJS.Timeout | undefined;
     if (globalTimeout > 0) {
@@ -154,6 +158,7 @@ export async function run() {
       noProxy?: string;
       stsEndpoint?: string;
       roleChaining: boolean;
+      awsClientTimeout?: number;
     } = {
       region,
       roleChaining,
@@ -161,6 +166,7 @@ export async function run() {
     if (proxyServer) clientProps.proxyServer = proxyServer;
     if (noProxy) clientProps.noProxy = noProxy;
     if (stsEndpoint) clientProps.stsEndpoint = stsEndpoint;
+    if (awsClientTimeout > 0) clientProps.awsClientTimeout = awsClientTimeout;
     const credentialsClient = new CredentialsClient(clientProps);
     let sourceAccountId: string;
     let webIdentityToken: string;
